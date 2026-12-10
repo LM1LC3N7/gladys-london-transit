@@ -190,5 +190,53 @@
     "file": "src/api/gtfsRealtime.js",
     "from": "if (text.trim() === '') throw new GtfsRealtimeDecodeError('empty alerts feed');",
     "to": "if (text.trim() === '') return { timestamp: Math.floor(Date.now() / 1000), alerts: [] };"
+  },
+  {
+    "name": "JSON translations unbounded",
+    "file": "src/api/gtfsRealtime.js",
+    "from": ".slice(0, 16)",
+    "to": ""
+  },
+  {
+    "name": "JSON lists unbounded",
+    "file": "src/api/gtfsRealtime.js",
+    "from": "found.slice(0, 256)",
+    "to": "found"
+  },
+  {
+    "name": "negative JSON time accepted",
+    "file": "src/api/gtfsRealtime.js",
+    "from": "value >= 0 ? value : undefined);",
+    "to": "true ? value : undefined);"
+  },
+  {
+    "name": "numeric JSON id ignored",
+    "file": "src/api/gtfsRealtime.js",
+    "from": "if (Number.isSafeInteger(value) && value >= 0) return String(value);",
+    "to": ""
+  },
+  {
+    "name": "real-time feeds back to HTTPS",
+    "file": "src/network.js",
+    "from": "const FEEDS = 'http://",
+    "to": "const FEEDS = 'https://"
+  },
+  {
+    "name": "future alerts header believed",
+    "file": "src/api/lines.js",
+    "from": " || age < -FUTURE_TOLERANCE_SECONDS",
+    "to": ""
+  },
+  {
+    "name": "line messages run together",
+    "file": "src/api/lines.js",
+    "from": ".join(' · ')",
+    "to": ".join(' ')"
+  },
+  {
+    "name": "device prefix carries the operator mark",
+    "file": "src/network.js",
+    "from": "stopPrefix: 'London – '",
+    "to": "stopPrefix: 'LTC – '"
   }
 ]

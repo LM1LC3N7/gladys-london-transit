@@ -454,3 +454,12 @@ test('the catalog countries: Canada, which needs Gladys >= 5.3.0', () => {
     .map(Number);
   assert.ok(major > 5 || (major === 5 && minor >= 3), 'countries needs Gladys 5.3.0');
 });
+
+test('no displayed name carries the operator\'s "LTC" mark (the terms exclude names and marks)', () => {
+  // The device prefix and the operator word every message uses.
+  assert.doesNotMatch(NETWORK.operator, /LTC/i);
+  assert.doesNotMatch(NETWORK.stopPrefix, /LTC/i);
+  assert.equal(NETWORK.stopPrefix, 'London – ');
+  // Every text of the manifest (store page, forms, widgets, labels).
+  assert.doesNotMatch(JSON.stringify(manifest), /\bLTC\b/);
+});

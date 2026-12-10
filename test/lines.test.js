@@ -25,6 +25,7 @@ const NOW_MS = 1_760_100_000_000;
 const NOW = NOW_MS / 1000;
 const ALERTS = new URL(NETWORK.realtime.alertsUrl).pathname;
 
+const feedAt = (alerts) => alertsFeed(alerts, NOW);
 const statuses = (status) => Object.fromEntries(status.lines.map((line) => [line.id, line.status]));
 const read = (alerts, language = 'en') =>
   parseAlerts(decodeAlertsJson(alertsFeed(alerts)), { language, now: NOW_MS });
@@ -128,7 +129,7 @@ test('an LTC generic title gives way to the description, on one line', async () 
       descriptionText: description === null ? [] : [{ text: description, language: 'en' }],
     });
   stubFetch({
-    [ALERTS]: alertsFeed([
+    [ALERTS]: feedAt([
       described(
         '94',
         'DETOUR',
@@ -151,7 +152,7 @@ test('an LTC generic title gives way to the description, on one line', async () 
 });
 
 test('the status is read from the open alerts feed, without a key', async () => {
-  const calls = stubFetch({ [ALERTS]: alertsFeed([lineAlert('90')]) });
+  const calls = stubFetch({ [ALERTS]: feedAt([lineAlert('90')]) });
   const status = await fetchLineStatus(normalizeConfig(), { now: NOW_MS });
   assert.equal(statuses(status)['90'], LINE_STATUS.DISRUPTED);
   assert.equal(calls[0].url, NETWORK.realtime.alertsUrl);
@@ -185,6 +186,25 @@ test('only the generic titles give way, and only when every title is one', () =>
   assert.equal(tidy(['DETOUR'], ' \r\n '), 'Detour');
   // A huge text is cut before the regular expressions run.
   assert.ok(tidy(['DETOUR'], 'x '.repeat(100_000)).length <= 2_000);
+});
+
+test('the messages of one line are told apart, not run together', () => {
+  const status = read([
+    lineAlert('90', 'The following stops will be closed: A'),
+    lineAlert('90', 'The following stops will be closed: B'),
+  ]);
+  assert.equal(
+    status.lines.find((line) => line.id === '90').message,
+    'The following stops will be closed: A · The following stops will be closed: B',
+  );
+});
+
+test('the real-time feeds are read in plain HTTP (the server resets HTTPS)', async () => {
+  assert.match(NETWORK.realtime.alertsUrl, /^http:\/\/gtfs\.ltconline\.ca\//);
+  assert.match(NETWORK.realtime.tripUpdatesUrl, /^http:\/\/gtfs\.ltconline\.ca\//);
+  const calls = stubFetch({ [ALERTS]: feedAt([]) });
+  await fetchLineStatus(normalizeConfig(), { now: NOW_MS });
+  assert.equal(new URL(calls[0].url).protocol, 'http:');
 });
 
 test('the message of a line is bounded, cut at a word', () => {

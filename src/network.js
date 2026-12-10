@@ -70,9 +70,9 @@ const GENERIC_TITLE =
 
 export const NETWORK = {
   /** The operator, as riders call it. */
-  operator: 'LTC',
-  /** The device names start with it: "LTC – King at Richmond EB". */
-  stopPrefix: 'LTC – ',
+  operator: 'London',
+  /** The device names start with it: "London – King at Richmond EB". */
+  stopPrefix: 'London – ',
   /** The language of the texts when the user did not choose one. */
   defaultLanguage: 'en',
   /** LTC stop numbers have no fixed length ("20", "1234"): no padding. */

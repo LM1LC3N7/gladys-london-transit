@@ -1,6 +1,6 @@
-# London Ontario Transit (LTC)
+# London Ontario Transit
 
-The **next LTC bus departures** in real time and the **status of the LTC
+The **next London bus departures** in real time and the **status of the
 Express routes** near your home in London (Ontario), in Gladys.
 
 Unofficial integration: it is not affiliated with, nor endorsed by, London
@@ -23,8 +23,8 @@ create, no key**.
    **Save**, without filling anything in.
 3. Open the **Discover** tab of the integration. The 3 stops closest to your
    home are offered there, with their name and the direction of their routes,
-   e.g. "LTC – Natural Science (102 → Downtown via Richmond)", as well as the
-   **LTC – Express** device. Press **Add** on each one you want.
+   e.g. "London – Natural Science (102 → Downtown via Richmond)", as well as the
+   **London – Express** device. Press **Add** on each one you want.
 
 That's it. You now get the **next departures** at each stop and the status of
 the Express routes.
@@ -32,13 +32,13 @@ the Express routes.
 The message at the top of the configuration page tells you what to do next.
 For example: "Ready: 3 stops and the lines to add. Open the Discover tab…".
 
-Device names start with **LTC –**, so they are easy to find in the device
+Device names start with **London –**, so they are easy to find in the device
 list of Gladys. You can rename them freely in Gladys.
 
 ### Showing the departures on the dashboard
 
 1. Open the dashboard, then press **Edit**.
-2. Add a widget and choose **LTC departures**.
+2. Add a widget and choose **London departures**.
 3. Choose the stop, then save.
 
 The **Express route status** widget is added the same way.
@@ -112,7 +112,7 @@ may be typed or not: `02` is the 2.
 
 **Express:** for each Express route (90, 91, 92, 93, 94, 95), a **status**
 (`Normal`, `Disrupted`, `Notice` or `Unknown`) and the **message** of the
-LTC alert. An alert about the whole route with no service, reduced service or
+alert. An alert about the whole route with no service, reduced service or
 major delays is a disruption; any other announcement is a notice. LTC names a
 stop in nearly every alert, a detour included (the stop where it starts): such
 an alert about a stop of the route (stop closed, moved, detour) is shown as a
@@ -133,19 +133,19 @@ feed is more than 10 minutes old, or has not been read for a while.
 
 - **Read the next departures**: e.g. a message every morning "Your 13 comes in
   {{minutes}} minutes".
-- **Read a line status**: returns the status, the LTC message and `normal`
+- **Read a line status**: returns the status, the London message and `normal`
   (true or false).
 
 ## Troubleshooting
 
-| Message or symptom                                | What to do                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again. |
-| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                        |
-| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                   |
-| "Stop … is not in the LTC stop list"              | Check the number on the sign. A brand new stop comes with the next version of the integration.         |
-| "LTC did not answer well lately: next try in …"   | Nothing to do: the integration tries again by itself at that time; the devices show 999 / `Unknown`.   |
-| A stop stays at 999                               | No departure coming (at night), or a route filter matching no route of the stop.                       |
+| Message or symptom                                 | What to do                                                                                             |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| "set the address of your house"                    | _Settings → Houses_: place the house on the map, then save the configuration of the integration again. |
+| "Gladys did not share the location of your house"  | Reinstall the integration and accept the location access, or type stop numbers.                        |
+| Nothing in the Discover tab                        | Read the message of the configuration page: it says what is missing.                                   |
+| "Stop … is not in the London stop list"            | Check the number on the sign. A brand new stop comes with the next version of the integration.         |
+| "London did not answer well lately: next try in …" | Nothing to do: the integration tries again by itself at that time; the devices show 999 / `Unknown`.   |
+| A stop stays at 999                                | No departure coming (at night), or a route filter matching no route of the stop.                       |
 
 ## Privacy, data and licences
 

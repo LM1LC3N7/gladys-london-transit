@@ -55,10 +55,15 @@
   marks of the London Transit Commission; unofficial, not affiliated nor
   endorsed") in README, docs/en.md, docs/fr.md and THIRD_PARTY_NOTICES.md.
 - **Name** "London Ontario Transit" in the store (22 characters):
-  descriptive, and tells it apart from London (UK). "LTC" only to name the
-  network the data comes from (device prefix "LTC – ", texts), as riders
-  know it, never as a brand of the integration. See the open question.
-- **Lines device** "LTC – Express": the six Express routes, ids `90` to `95`
+  descriptive, and tells it apart from London (UK). No displayed name carries
+  "LTC" (the terms exclude the names and marks): device prefix "London – ",
+  `NETWORK.operator` "London", manifest, widgets and labels in "London"
+  (r1, I1; a test forbids it). "LTC" stays only in the trademark notice and
+  the data attribution, where it names the source.
+- **Repository name** `gladys-london-transit` kept (r1 M6, decision of the
+  orchestrator): a city name plus a generic word, like
+  gladys-york-region-transit.
+- **Lines device** "London – Express": the six Express routes, ids `90` to `95`
   (forever; route_id equals the short name). Named "90 Express"… without the
   corridor names, which the GTFS does not carry (route_long_name is "Route
   90").
@@ -80,11 +85,7 @@
 
 ## Open questions for Louis
 
-- The terms grant no right to "the names … of London Transit". "LTC" is used
-  only to say where the data comes from (device prefix, texts), the store
-  name being "London Ontario Transit". Ask LTC (open data contact on
-  `londontransit.ca/open-data/`) for an explicit OK, or rename the device
-  prefix to "London – "?
+- None.
 
 ## Next
 

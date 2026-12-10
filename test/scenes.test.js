@@ -122,7 +122,7 @@ test('the departure trigger carries the stop device and the threshold as a strin
       key: SCENE_TRIGGERS.DEPARTURE_APPROACHING,
       data: {
         stop: 'transit-stop:1086',
-        stop_name: 'LTC – King at Richmond EB',
+        stop_name: 'London – King at Richmond EB',
         route: '17',
         threshold: '5',
         minutes: 4,

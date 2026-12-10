@@ -1,16 +1,16 @@
-# London Ontario Transit (LTC) for Gladys
+# London Ontario Transit for Gladys
 
 External integration for [Gladys Assistant](https://gladysassistant.com) that
-brings London Transit (LTC), the bus service of London (Ontario), into your
+brings London Transit, the bus service of London (Ontario), into your
 smart home:
 
-- **next LTC bus departures in real time** for every stop;
-- **status of the LTC Express routes** (90 to 95), from the LTC service
+- **next London bus departures in real time** for every stop;
+- **status of the Express routes** (90 to 95), from the LTC service
   alerts.
 
 **Nothing to configure, no key, no account:** the integration reads the
 location of the house from Gladys and offers the closest stops in the
-Discover tab, named the way people know them ("LTC – Natural Science (102 →
+Discover tab, named the way people know them ("London – Natural Science (102 →
 Downtown via Richmond)").
 
 **Unofficial**: not affiliated with, nor endorsed by, London Transit. LTC and

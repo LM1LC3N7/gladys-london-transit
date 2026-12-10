@@ -43,7 +43,7 @@ const config = normalizeConfig({ stops: '1086', language: 'fr', max_departures: 
 function createdGladys() {
   const gladys = createFakeGladys();
   gladys.devices = [
-    { external_id: LINES_ID, name: 'LTC – Express', params: [] },
+    { external_id: LINES_ID, name: 'London – Express', params: [] },
     {
       external_id: STOP_ID,
       name: 'Bus stop',
@@ -117,6 +117,20 @@ test('an alerts feed older than 10 minutes makes every line unknown, even with a
   stubFetch({ [ALERTS]: alertsFeed([lineAlert('90')], nowSeconds - STALE_FEED_SECONDS + 30) });
   const fresh = await fetchLineStatus(config, { now: nowMs });
   assert.equal(fresh.lines.find((line) => line.id === '90').status, LINE_STATUS.DISRUPTED);
+});
+
+test('an alerts header dated far in the future is not believed either', async () => {
+  const nowMs = Date.UTC(2026, 11, 8, 12);
+  const nowSeconds = nowMs / 1000;
+  stubFetch({ [ALERTS]: alertsFeed([lineAlert('90')], nowSeconds + 365 * 86_400) });
+  const future = await fetchLineStatus(config, { now: nowMs });
+  assert.ok(future.lines.every((line) => line.status === LINE_STATUS.UNKNOWN));
+
+  // A small skew of the clocks is tolerated.
+  restoreFetch();
+  stubFetch({ [ALERTS]: alertsFeed([lineAlert('90')], nowSeconds + 60) });
+  const skewed = await fetchLineStatus(config, { now: nowMs });
+  assert.equal(skewed.lines.find((line) => line.id === '90').status, LINE_STATUS.DISRUPTED);
 });
 
 test('disrupted, then an empty body: no "Normal" published, no "restored" scene', async () => {

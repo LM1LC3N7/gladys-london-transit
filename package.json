@@ -2,7 +2,7 @@
   "name": "gladys-london-transit",
   "version": "0.1.0",
   "private": true,
-  "description": "Gladys Assistant external integration for London Transit (LTC, London, Ontario): next bus departures in real time and LTC Express route status. Unofficial.",
+  "description": "Gladys Assistant external integration for London Transit (London, Ontario): next bus departures in real time and Express route status. Unofficial.",
   "type": "module",
   "main": "index.js",
   "scripts": {

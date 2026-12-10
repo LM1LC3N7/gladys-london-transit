@@ -311,3 +311,48 @@ test('a JSON alerts feed cannot pollute a prototype', () => {
   assert.equal(feed.alerts[0].informedEntities[0].polluted, undefined);
   assert.equal(feed.alerts[0].effect, 1);
 });
+
+test('a JSON alert keeps at most 16 translations and 256 entries per list', () => {
+  const translation = Array.from({ length: 17 }, (_, index) => ({
+    text: `t${index}`,
+    language: 'en',
+  }));
+  const entity = (index) => ({ route_id: String(index) });
+  const feed = decodeAlertsJson(
+    JSON.stringify({
+      header: { timestamp: NOW },
+      entity: [
+        jsonEntity('big', {
+          header_text: { translation },
+          informed_entity: Array.from({ length: 257 }, (_, index) => entity(index)),
+          active_period: Array.from({ length: 257 }, (_, index) => ({ start: index })),
+        }),
+      ],
+    }),
+  );
+  const [alert] = feed.alerts;
+  assert.equal(alert.headerText.length, 16);
+  assert.equal(alert.headerText[15].text, 't15');
+  assert.equal(alert.informedEntities.length, 256);
+  assert.equal(alert.informedEntities[255].routeId, '255');
+  assert.equal(alert.activePeriods.length, 256);
+  assert.equal(alert.activePeriods[255].start, 255);
+});
+
+test('a negative time is not a time, and a numeric id is read as its text', () => {
+  const feed = decodeAlertsJson(
+    JSON.stringify({
+      header: { timestamp: NOW },
+      entity: [
+        jsonEntity('n', {
+          active_period: [{ start: NOW, end: -1 }],
+          informed_entity: [{ route_id: 91, stop_id: 1086, agency_id: 1.5 }],
+        }),
+      ],
+    }),
+  );
+  assert.deepEqual(feed.alerts[0].activePeriods, [{ start: NOW, end: undefined }]);
+  assert.deepEqual(feed.alerts[0].informedEntities, [
+    { agencyId: undefined, routeId: '91', stopId: '1086' },
+  ]);
+});

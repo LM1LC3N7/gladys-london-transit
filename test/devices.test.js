@@ -91,7 +91,7 @@ test('one device per watched stop, plus the lines, and no bike device at LTC', (
   );
   assert.deepEqual(
     devices.map((device) => device.name),
-    ['LTC – Express', 'LTC – King at Richmond EB', 'Express to work'],
+    ['London – Express', 'London – King at Richmond EB', 'Express to work'],
   );
   assert.deepEqual(
     devices.map((device) => device.external_id),
@@ -254,7 +254,7 @@ test('a stop code missing from the stop table says so', async () => {
   const unknown = normalizeConfig({ stops: '99999', watch_lines: false });
   const [blueprint] = buildBlueprints(createFakeGladys(), unknown);
   await assert.rejects(blueprint.read(unknown), (err) =>
-    /n’est pas dans la liste des arrêts LTC/.test(err.userMessage.fr),
+    /n’est pas dans la liste des arrêts London/.test(err.userMessage.fr),
   );
 });
 
@@ -343,5 +343,5 @@ test('search_stops still lists the stops when Transitous does not answer', async
     fields: { query: 'zzzz qqqq' },
     config,
   });
-  assert.match(none.en, /No LTC stop matches/);
+  assert.match(none.en, /No London stop matches/);
 });

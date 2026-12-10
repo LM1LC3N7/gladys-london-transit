@@ -28,6 +28,9 @@ import {
 } from './gtfsRealtime.js';
 import { NETWORK } from '../network.js';
 
+// How far ahead of our clock a feed header may be before it is not believed.
+const FUTURE_TOLERANCE_SECONDS = 5 * 60;
+
 const logger = createLogger({ name: 'lines' });
 
 /** The lines of the device, from src/network.js. Never rename an id. */
@@ -173,7 +176,7 @@ export function parseAlerts(
       messages
         .filter((entry) => entry.status === line.status)
         .map((entry) => entry.text)
-        .join(' '),
+        .join(' · '),
     ),
   }));
   return { timestamp: feed?.timestamp, lines: result };
@@ -229,10 +232,12 @@ export async function fetchLineStatus(config, { now = Date.now() } = {}) {
   // A feed whose header is old says nothing about now: an alert removed
   // since, or one added, would not show. Every line is unknown, never normal.
   const nowSeconds = Math.floor(now / 1000);
-  if (!lineAlerts && nowSeconds - feed.timestamp > STALE_FEED_SECONDS) {
+  // A header dated in the future (beyond the clock tolerance) is as untrustworthy.
+  const age = nowSeconds - feed.timestamp;
+  if (!lineAlerts && (age > STALE_FEED_SECONDS || age < -FUTURE_TOLERANCE_SECONDS)) {
     logger.warn(
-      `The ${NETWORK.operator} alerts feed is ${Math.round((nowSeconds - feed.timestamp) / 60)} ` +
-        'minutes old: the line status is unknown.',
+      `The ${NETWORK.operator} alerts feed is dated ${Math.abs(Math.round(age / 60))} ` +
+        `minutes ${age < 0 ? 'in the future' : 'ago'}: the line status is unknown.`,
     );
     return { timestamp: feed.timestamp, lines: unknownLines() };
   }

@@ -14,18 +14,20 @@ the notes of the version's GitHub Release.
 
 - First version, derived from gladys-mississauga-transit (the code base shared
   with gladys-stm, gladys-ttc and the other Canadian networks).
-- Next departures of every LTC stop (London, Ontario), in real time, without
+- Next departures of every London Transit stop (London, Ontario), in real time, without
   any key or account (LTC GTFS-Realtime TripUpdates).
-- Status of the six LTC Express routes (90 to 95), from the LTC service
+- Status of the six Express routes (90 to 95), from the LTC service
   alerts, read from their JSON form (the protobuf file was found 18 hours
   old while the JSON one was fresh).
-- An LTC alert naming a stop of an Express route (stop closed, moved, detour)
+- A service alert naming a stop of an Express route (stop closed, moved, detour)
   is a notice of the route, never a disruption; its message is the alert
   description, on one line, when the title is a generic word ("STOP
   CLOSURE", "DETOUR").
 - The closest stops suggested from the house location; stop search by name
   or number, in the stop list shipped with the image; stop names without the
   "- #1234" LTC appends.
+- Devices, widgets and texts say "London" ("London – King at Richmond EB"), never "LTC": the data terms exclude the operator's names and marks.
+- A line message joins several alerts with " · "; an alerts header dated in the future is as untrusted as an old one; a numeric `route_id` is read.
 - Dashboard widgets, scene triggers and scene actions.
 - A pause per source after a 429, a 5xx or no answer (1 minute doubling up to
   6 hours, `Retry-After` kept), saved in `/data`; bounded response bodies; the

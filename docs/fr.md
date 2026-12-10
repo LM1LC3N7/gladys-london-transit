@@ -1,7 +1,7 @@
-# London Ontario Transit (LTC)
+# London Ontario Transit
 
-Les **prochains passages des bus LTC** en temps réel et l’**état des lignes
-Express LTC** près de chez vous à London (Ontario), dans Gladys.
+Les **prochains passages des bus de London** en temps réel et l’**état des lignes
+Express** près de chez vous à London (Ontario), dans Gladys.
 
 Intégration non officielle : elle n’est ni affiliée à London Transit (LTC),
 ni approuvée par elle. Elle n’affiche aucun logo LTC : les conditions
@@ -25,8 +25,8 @@ aucune clé**.
    **Enregistrer**, sans rien remplir.
 3. Ouvrez l’onglet **Découverte** de l’intégration. Les 3 arrêts les plus
    proches de chez vous y sont proposés, avec leur nom et la direction de
-   leurs lignes, ex. « LTC – Natural Science (102 → Downtown via Richmond) »,
-   ainsi que l’appareil **LTC – Express**. Cliquez sur **Ajouter** sur ceux
+   leurs lignes, ex. « London – Natural Science (102 → Downtown via Richmond) »,
+   ainsi que l’appareil **London – Express**. Cliquez sur **Ajouter** sur ceux
    que vous voulez.
 
 C’est tout. Vous avez maintenant les **prochains passages** à chaque arrêt et
@@ -36,14 +36,14 @@ Le message en haut de la page de configuration vous dit quoi faire ensuite.
 Par exemple : « Prêt : 3 arrêts et les lignes à ajouter. Ouvrez l’onglet
 Découverte… ».
 
-Les noms des appareils commencent par **LTC –** : faciles à retrouver dans la
+Les noms des appareils commencent par **London –** : faciles à retrouver dans la
 liste des appareils de Gladys. Vous pouvez les renommer librement dans
 Gladys.
 
 ### Afficher les passages sur le tableau de bord
 
 1. Ouvrez le tableau de bord, puis cliquez sur **Modifier**.
-2. Ajoutez un widget et choisissez **Passages LTC**.
+2. Ajoutez un widget et choisissez **Passages London**.
 3. Choisissez l’arrêt, puis enregistrez.
 
 Le widget **État des lignes Express** s’ajoute de la même façon.
@@ -144,19 +144,19 @@ depuis un moment.
 
 - **Lire les prochains passages** : ex. un message chaque matin « Votre 13
   passe dans {{minutes}} minutes ».
-- **Lire l’état d’une ligne** : renvoie l’état, le message LTC et `normal`
+- **Lire l’état d’une ligne** : renvoie l’état, le message London et `normal`
   (vrai ou faux).
 
 ## Dépannage
 
-| Message ou symptôme                                              | Que faire                                                                                                   |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| « renseignez l’adresse de votre maison »                         | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez de nouveau la configuration.       |
-| « Gladys n’a pas partagé la position de votre maison »           | Réinstallez l’intégration en acceptant l’accès à la position, ou tapez des numéros d’arrêt.                 |
-| Rien dans l’onglet Découverte                                    | Lisez le message de la page de configuration : il dit ce qui manque.                                        |
-| « L’arrêt … n’est pas dans la liste des arrêts LTC »             | Vérifiez le numéro sur le panneau. Un arrêt tout neuf arrive avec la version suivante de l’intégration.     |
-| « LTC a mal répondu ces derniers temps : prochain essai dans … » | Rien à faire : l’intégration réessaie d’elle-même à ce moment-là ; les appareils affichent 999 / `Inconnu`. |
-| Un arrêt reste à 999                                             | Aucun passage à venir (la nuit), ou un filtre de lignes qui ne correspond à aucune ligne de l’arrêt.        |
+| Message ou symptôme                                                 | Que faire                                                                                                   |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| « renseignez l’adresse de votre maison »                            | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez de nouveau la configuration.       |
+| « Gladys n’a pas partagé la position de votre maison »              | Réinstallez l’intégration en acceptant l’accès à la position, ou tapez des numéros d’arrêt.                 |
+| Rien dans l’onglet Découverte                                       | Lisez le message de la page de configuration : il dit ce qui manque.                                        |
+| « L’arrêt … n’est pas dans la liste des arrêts London »             | Vérifiez le numéro sur le panneau. Un arrêt tout neuf arrive avec la version suivante de l’intégration.     |
+| « London a mal répondu ces derniers temps : prochain essai dans … » | Rien à faire : l’intégration réessaie d’elle-même à ce moment-là ; les appareils affichent 999 / `Inconnu`. |
+| Un arrêt reste à 999                                                | Aucun passage à venir (la nuit), ou un filtre de lignes qui ne correspond à aucune ligne de l’arrêt.        |
 
 ## Vie privée, données et licences
 

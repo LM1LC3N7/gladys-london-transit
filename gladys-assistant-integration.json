@@ -3,8 +3,8 @@
   "type": "device",
   "name": "London Ontario Transit",
   "description": {
-    "en": "Next LTC (London, Ontario) bus departures in real time, LTC Express route status. Unofficial.",
-    "fr": "Prochains passages LTC (London, Ontario) en temps réel, état des lignes Express LTC. Non officielle."
+    "en": "Next London (Ontario) bus departures in real time, Express route status. Unofficial.",
+    "fr": "Passages des bus de London (Ontario) en temps réel, état des lignes Express. Non officielle."
   },
   "version": "0.1.0",
   "docker_image": "ghcr.io/lm1lc3n7/gladys-london-transit:0.1.0",
@@ -23,8 +23,8 @@
         "fr": "Démarrer en 2 minutes"
       },
       "description": {
-        "en": "1. Check that your house has an address in Gladys (Settings → Houses). 2. Save this page. 3. Open the “Discover” tab of this integration and press “Add” on the stops near your home. That's it: you get the next departures right away. The LTC real time and the status of the Express routes come with it, without any key.",
-        "fr": "1. Vérifiez que votre maison a une adresse dans Gladys (Paramètres → Maisons). 2. Enregistrez cette page. 3. Ouvrez l’onglet « Découverte » de cette intégration et cliquez sur « Ajouter » sur les arrêts près de chez vous. C’est tout : vous avez tout de suite les prochains passages. Le temps réel LTC et l’état des lignes Express sont inclus, sans aucune clé."
+        "en": "1. Check that your house has an address in Gladys (Settings → Houses). 2. Save this page. 3. Open the “Discover” tab of this integration and press “Add” on the stops near your home. That's it: you get the next departures right away. The real time and the status of the Express routes come with it, without any key.",
+        "fr": "1. Vérifiez que votre maison a une adresse dans Gladys (Paramètres → Maisons). 2. Enregistrez cette page. 3. Ouvrez l’onglet « Découverte » de cette intégration et cliquez sur « Ajouter » sur les arrêts près de chez vous. C’est tout : vous avez tout de suite les prochains passages. Le temps réel et l’état des lignes Express sont inclus, sans aucune clé."
       },
       "links": [
         {
@@ -44,8 +44,8 @@
         {
           "url": "https://www.londontransit.ca/open-data/",
           "label": {
-            "en": "LTC Open Data and its Terms of Use",
-            "fr": "Données ouvertes LTC et leurs conditions d’utilisation"
+            "en": "London Open Data and its Terms of Use",
+            "fr": "Données ouvertes de London et leurs conditions d’utilisation"
           }
         }
       ]
@@ -82,8 +82,8 @@
         "fr": "Lignes"
       },
       "description": {
-        "en": "The status of the six LTC Express routes (90 to 95), from the LTC service alerts (a detour or a closed stop of the route shows as a notice).",
-        "fr": "L’état des six lignes Express LTC (90 à 95), d’après les alertes de service LTC (un détour ou un arrêt fermé de la ligne s’affiche en avis)."
+        "en": "The status of the six Express routes (90 to 95), from the service alerts (a detour or a closed stop of the route shows as a notice).",
+        "fr": "L’état des six lignes Express (90 à 95), d’après les alertes de service (un détour ou un arrêt fermé de la ligne s’affiche en avis)."
       }
     },
     {
@@ -94,8 +94,8 @@
         "fr": "Surveiller les lignes"
       },
       "description": {
-        "en": "Creates an \"LTC – Express\" device with the status of the six Express routes.",
-        "fr": "Crée un appareil « LTC – Express » avec l'état des six lignes Express."
+        "en": "Creates a \"London – Express\" device with the status of the six Express routes.",
+        "fr": "Crée un appareil « London – Express » avec l'état des six lignes Express."
       },
       "required": false,
       "default": true
@@ -476,8 +476,8 @@
           "key": "message",
           "type": "string",
           "label": {
-            "en": "LTC message",
-            "fr": "Message LTC"
+            "en": "London message",
+            "fr": "Message London"
           }
         }
       ]
@@ -657,8 +657,8 @@
           "key": "message",
           "type": "string",
           "label": {
-            "en": "LTC message",
-            "fr": "Message LTC"
+            "en": "London message",
+            "fr": "Message London"
           }
         },
         {
@@ -676,8 +676,8 @@
     {
       "key": "departures",
       "label": {
-        "en": "LTC departures",
-        "fr": "Passages LTC"
+        "en": "London departures",
+        "fr": "Passages London"
       },
       "description": {
         "en": "The next departures of a watched stop.",
@@ -704,8 +704,8 @@
         "fr": "État des lignes Express"
       },
       "description": {
-        "en": "The status of the LTC Express routes, with the LTC alerts.",
-        "fr": "L'état des lignes Express LTC, avec les alertes LTC."
+        "en": "The status of the Express routes, with the service alerts.",
+        "fr": "L'état des lignes Express, avec les alertes de service."
       },
       "icon": "activity"
     }

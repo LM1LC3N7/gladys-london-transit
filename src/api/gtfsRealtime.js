@@ -561,6 +561,15 @@ const jsonInteger = (value) => (Number.isSafeInteger(value) && value >= 0 ? valu
 /** A non-empty string of a JSON feed, else undefined. */
 const jsonString = (value) => (typeof value === 'string' && value !== '' ? value : undefined);
 
+/**
+ * An id of a JSON feed: a string, or a safe integer read as its decimal text
+ * (a route written 91 and not "91" is still the route 91, never ignored).
+ */
+const jsonId = (value) => {
+  if (Number.isSafeInteger(value) && value >= 0) return String(value);
+  return jsonString(value);
+};
+
 /** A TranslatedString of a JSON feed: `{ translation: [{ text, language }] }`. */
 function jsonTranslated(value) {
   const list = pick(value, 'translation', 'translation');
@@ -587,9 +596,9 @@ function jsonAlert(value) {
     informedEntities: list('informed_entity', 'informedEntity')
       .filter((entity) => entity && typeof entity === 'object')
       .map((entity) => ({
-        agencyId: jsonString(pick(entity, 'agency_id', 'agencyId')),
-        routeId: jsonString(pick(entity, 'route_id', 'routeId')),
-        stopId: jsonString(pick(entity, 'stop_id', 'stopId')),
+        agencyId: jsonId(pick(entity, 'agency_id', 'agencyId')),
+        routeId: jsonId(pick(entity, 'route_id', 'routeId')),
+        stopId: jsonId(pick(entity, 'stop_id', 'stopId')),
       })),
     cause: jsonInteger(pick(value, 'cause', 'cause')),
     effect: jsonInteger(pick(value, 'effect', 'effect')),
