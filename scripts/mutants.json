@@ -238,5 +238,11 @@
     "file": "src/network.js",
     "from": "stopPrefix: 'London – '",
     "to": "stopPrefix: 'LTC – '"
+  },
+  {
+    "name": "the localized title is read as a plain text",
+    "file": "src/widgets/index.js",
+    "from": "name !== null && typeof name === 'object'",
+    "to": "false"
   }
 ]
