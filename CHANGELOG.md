@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
 ### Added
 
 - First version, derived from gladys-mississauga-transit (the code base shared
@@ -32,3 +34,6 @@ the notes of the version's GitHub Release.
 - A pause per source after a 429, a 5xx or no answer (1 minute doubling up to
   6 hours, `Retry-After` kept), saved in `/data`; bounded response bodies; the
   configuration read again on `connected` until Gladys answers.
+
+[Unreleased]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/LM1LC3N7/gladys-london-transit/releases/tag/v0.1.1
