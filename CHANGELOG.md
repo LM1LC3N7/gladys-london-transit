@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-31
+
 ### Fixed
 
 - A short failure of the LTC empties the devices and loses events less often. They show 999 or "Unknown"
@@ -90,7 +92,8 @@ the notes of the version's GitHub Release.
   6 hours, `Retry-After` kept), saved in `/data`; bounded response bodies; the
   configuration read again on `connected` until Gladys answers.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/LM1LC3N7/gladys-london-transit/compare/v0.1.1...v0.1.2
