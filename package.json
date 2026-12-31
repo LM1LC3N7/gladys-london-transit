@@ -1,6 +1,6 @@
 {
   "name": "gladys-london-transit",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Gladys Assistant external integration for London Transit (London, Ontario): next bus departures in real time and Express route status. Unofficial.",
   "type": "module",
