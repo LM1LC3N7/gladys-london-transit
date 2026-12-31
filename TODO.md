@@ -111,3 +111,5 @@
 ## Next patch
 
 Next patch (review r2 minors): pin the 5-minute future-header tolerance with +4 min / +6 min tests; document the future-header rule in docs/en.md and docs/fr.md.
+
+Next patch: retry once an event Gladys refuses (rule 3 of _lots/lot33/regle-scenes.md); a restart forgets the thresholds already sent
